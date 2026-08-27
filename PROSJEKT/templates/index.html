@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <title>Forventet Sykehusopphold Prediksjon</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+        label { display: block; margin: 10px 0 5px; }
+        input[type="number"], select { width: 100%; padding: 8px; }
+        button { margin-top: 20px; padding: 10px 15px; font-size: 16px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Forventet Sykehusopphold Prediksjon</h1>
+    <p>Fyll inn pasientdataene for å få en prediksjon på forventet sykehusopphold:</p>
+    <form id="predictionForm">
+        <label for="alder">Alder (innenfor 18-101):</label>
+        <input type="number" id="alder" name="alder" min="18" max="101" step="1.0" aria-label="Alder" title="Akseptabel verdi: 18 til 101" required>
+    
+        <label for="utdanning">Utdanning (innenfor 0-26):</label>
+        <input type="number" id="utdanning" name="utdanning" min="0" max="26" step="1.0" aria-label="Utdanning" title="Akseptabel verdi: 0 til 26" required>
+    
+        <label for="blodtrykk">Blodtrykk (innenfor 25-187):</label>
+        <input type="number" id="blodtrykk" name="blodtrykk" min="25" max="187" step="1.0" aria-label="Blodtrykk" title="Akseptabel verdi: 25 til 187" required>
+    
+        <label for="hvite_blodlegemer">Hvite Blodlegemer (innenfor 0.00-200):</label>
+        <input type="number" id="hvite_blodlegemer" name="hvite_blodlegemer" min="0.00" max="200" step="0.01" aria-label="Hvite Blodlegemer" title="Akseptabel verdi: 0.00 til 200" required>
+    
+        <label for="respirasjonsfrekvens">Respirasjonsfrekvens (innenfor 4-76):</label>
+        <input type="number" id="respirasjonsfrekvens" name="respirasjonsfrekvens" min="4" max="76" step="1.0" aria-label="Respirasjonsfrekvens" title="Akseptabel verdi: 4 til 76" required>
+    
+        <label for="kroppstemperatur">Kroppstemperatur (innenfor 32-41):</label>
+        <input type="number" id="kroppstemperatur" name="kroppstemperatur" min="32" max="41" step="0.01" aria-label="Kroppstemperatur" title="Akseptabel verdi: 32 til 41" required>
+    
+        <label for="serumalbumin">Serumalbumin (innenfor 0.9-6.3):</label>
+        <input type="number" id="serumalbumin" name="serumalbumin" min="0.9" max="6.3" step="0.01" aria-label="Serumalbumin" title="Akseptabel verdi: 0.9 til 6.3" required>
+    
+        <label for="kreatinin">Kreatinin (innenfor 0.2-14.5):</label>
+        <input type="number" id="kreatinin" name="kreatinin" min="0.2" max="14.5" step="0.01" aria-label="Kreatinin" title="Akseptabel verdi: 0.2 til 14.5" required>
+    
+        <label for="natrium">Natrium (innenfor 112-175):</label>
+        <input type="number" id="natrium" name="natrium" min="112" max="175" step="1.0" aria-label="Natrium" title="Akseptabel verdi: 112 til 175" required>
+    
+        <label for="blod_ph">Blod-pH (innenfor 7.06-7.66):</label>
+        <input type="number" id="blod_ph" name="blod_ph" min="7.06" max="7.66" step="0.01" aria-label="Blod-pH" title="Akseptabel verdi: 7.06 til 7.66" required>
+    
+        <label for="urinmengde">Urinmengde (innenfor 0-9000):</label>
+        <input type="number" id="urinmengde" name="urinmengde" min="0" max="9000" step="1.0" aria-label="Urinmengde" title="Akseptabel verdi: 0 til 9000" required>
+    
+        <label for="antall_komorbiditeter">Antall Komorbiditeter (innenfor 0-8):</label>
+        <input type="number" id="antall_komorbiditeter" name="antall_komorbiditeter" min="0" max="8" step="1.0" aria-label="Antall Komorbiditeter" title="Akseptabel verdi: 0 til 8" required>
+    
+        <label for="koma_score">Koma Score (innenfor 0-100):</label>
+        <input type="number" id="koma_score" name="koma_score" min="0" max="100" step="1.0" aria-label="Koma Score" title="Akseptabel verdi: 0 til 100" required>
+    
+        <label for="ensemble_score">Ensemble Score (innenfor 0-125.00):</label>
+        <input type="number" id="ensemble_score" name="ensemble_score" min="0" max="125.00" step="0.01" aria-label="Ensemble Score" title="Akseptabel verdi: 0 til 125.00" required>
+    
+        <label for="sepsis_ph">Sepsis pH (innenfor 0-7.66):</label>
+        <input type="number" id="sepsis_ph" name="sepsis_ph" min="0" max="7.66" step="0.01" aria-label="Sepsis pH" title="Akseptabel verdi: 0 til 7.66" required>
+    
+        <label for="ensemble_overlevelsesestimat">Ensemble Overlevelsesestimat (innenfor 0-1.00):</label>
+        <input type="number" id="ensemble_overlevelsesestimat" name="ensemble_overlevelsesestimat" min="0" max="1.00" step="0.01" aria-label="Ensemble Overlevelsesestimat" title="Akseptabel verdi: 0 til 1.00" required>
+    
+        <label for="blodurea_nitrogen">Blodurea Nitrogen (innenfor 1.9-300):</label>
+        <input type="number" id="blodurea_nitrogen" name="blodurea_nitrogen" min="1.9" max="300" step="0.01" aria-label="Blodurea Nitrogen" title="Akseptabel verdi: 1.9 til 300" required>
+
+        <label for="hjertefrekvens">Hjertefrekvens (innenfor 20-300):</label>
+        <input type="number" id="hjertefrekvens" name="hjertefrekvens" min="20" max="300" step="1.0" aria-label="Hjertefrekvens" title="Akseptabel verdi: 20 til 300" required>
+
+        <!-- Binære felter med Ja/Nei -->
+        <label for="demens">Demens:</label>
+        <select id="demens" name="demens" aria-label="Demens" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdomskategori_ARF/MOSF">Sykdomskategori ARF/MOSF:</label>
+        <select id="sykdomskategori_ARF/MOSF" name="sykdomskategori_ARF/MOSF" aria-label="Sykdomskategori ARF/MOSF" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="kreft_metastatic">Kreft Metastatic:</label>
+        <select id="kreft_metastatic" name="kreft_metastatic" aria-label="Kreft Metastatic" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="lungefunksjon_interval_over_200">Lungefunksjon Over 200:</label>
+        <select id="lungefunksjon_interval_over_200" name="lungefunksjon_interval_over_200" aria-label="Lungefunksjon Over 200" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdomskategori_Cancer">Sykdomskategori Cancer:</label>
+        <select id="sykdomskategori_Cancer" name="sykdomskategori_Cancer" aria-label="Sykdomskategori Cancer" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_Coma">Sykdom Underkategori Coma:</label>
+        <select id="sykdom_underkategori_Coma" name="sykdom_underkategori_Coma" aria-label="Sykdom Underkategori Coma" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="kjønn_male">Kjønn Male:</label>
+        <select id="kjønn_male" name="kjønn_male" aria-label="Kjønn Male" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="kreft_yes">Kreft Yes:</label>
+        <select id="kreft_yes" name="kreft_yes" aria-label="Kreft Yes" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="kreft_no">Kreft No:</label>
+        <select id="kreft_no" name="kreft_no" aria-label="Kreft No" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="diabetes_1">Diabetes 1:</label>
+        <select id="diabetes_1" name="diabetes_1" aria-label="Diabetes 1" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_MOSF w/Malig">Sykdom Underkategori MOSF w/Malig:</label>
+        <select id="sykdom_underkategori_MOSF w/Malig" name="sykdom_underkategori_MOSF w/Malig" aria-label="Sykdom Underkategori MOSF w/Malig" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_Lung Cancer">Sykdom Underkategori Lung Cancer:</label>
+        <select id="sykdom_underkategori_Lung Cancer" name="sykdom_underkategori_Lung Cancer" aria-label="Sykdom Underkategori Lung Cancer" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_Colon Cancer">Sykdom Underkategori Colon Cancer:</label>
+        <select id="sykdom_underkategori_Colon Cancer" name="sykdom_underkategori_Colon Cancer" aria-label="Sykdom Underkategori Colon Cancer" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_Cirrhosis">Sykdom Underkategori Cirrhosis:</label>
+        <select id="sykdom_underkategori_Cirrhosis" name="sykdom_underkategori_Cirrhosis" aria-label="Sykdom Underkategori Cirrhosis" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_COPD">Sykdom Underkategori COPD:</label>
+        <select id="sykdom_underkategori_COPD" name="sykdom_underkategori_COPD" aria-label="Sykdom Underkategori COPD" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_CHF">Sykdom Underkategori CHF:</label>
+        <select id="sykdom_underkategori_CHF" name="sykdom_underkategori_CHF" aria-label="Sykdom Underkategori CHF" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdom_underkategori_ARF/MOSF w/Sepsis">Sykdom Underkategori ARF/MOSF w/Sepsis:</label>
+        <select id="sykdom_underkategori_ARF/MOSF w/Sepsis" name="sykdom_underkategori_ARF/MOSF w/Sepsis" aria-label="Sykdom Underkategori ARF/MOSF w/Sepsis" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="lungefunksjon_interval_under_100">Lungefunksjon Interval Under 100:</label>
+        <select id="lungefunksjon_interval_under_100" name="lungefunksjon_interval_under_100" aria-label="Lungefunksjon Interval Under 100" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="sykdomskategori_COPD/CHF/Cirrhosis">Sykdomskategori COPD/CHF/Cirrhosis:</label>
+        <select id="sykdomskategori_COPD/CHF/Cirrhosis" name="sykdomskategori_COPD/CHF/Cirrhosis" aria-label="Sykdomskategori COPD/CHF/Cirrhosis" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+
+        <label for="lungefunksjon_interval_100-200">Lungefunksjon Interval 100-200:</label>
+        <select id="lungefunksjon_interval_100-200" name="lungefunksjon_interval_100-200" aria-label="Lungefunksjon Interval 100-200" required>
+            <option value="1">Ja</option>
+            <option value="0">Nei</option>
+        </select>
+        
+        <button type="button" onclick="validateForm()">Få Prediksjon</button>
+    </form>
+    <div id="result"></div>
+    <script>
+        function validateForm() {
+            const form = document.getElementById('predictionForm');
+            const inputs = form.querySelectorAll('input[type="number"]');
+            let valid = true;
+            let message = '';
+
+            inputs.forEach(input => {
+                const value = parseFloat(input.value);
+                const min = parseFloat(input.min);
+                const max = parseFloat(input.max);
+                if (value < min || value > max) {
+                    valid = false;
+                    message += `Feil: Verdien for ${input.name} (${value}) er utenfor det akseptable området (${min}-${max}).\n`;
+                }
+            });
+
+            if (valid) {
+                makePrediction();
+            } else {
+                alert(message);
+            }
+        }
+
+        async function makePrediction() {
+            const formData = new FormData(document.getElementById('predictionForm'));
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch("http://localhost:8080/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(data),
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    document.getElementById("result").innerHTML = `<p>Predikert oppholdslengde: ${result.prediction} dager</p>`;
+                } else {
+                    document.getElementById("result").innerHTML = `<p class="error">Feil: ${result.error || 'Ukjent feil oppsto.'}</p>`;
+                }
+            } catch (error) {
+                document.getElementById("result").innerHTML = `<p class="error">Kunne ikke hente prediksjon. Sjekk servertilkoblingen eller prøv igjen senere.</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
